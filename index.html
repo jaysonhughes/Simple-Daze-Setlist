@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Daze — DAV May 30 Setlist</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0f;min-height:100vh;color:#f1f0f5}
+#app{max-width:680px;margin:0 auto;background:#111118;min-height:100vh}
+.hdr{background:#18181f;border-bottom:0.5px solid rgba(255,255,255,.07);padding:14px 16px 10px;text-align:center}
+.hdr-title{font-size:26px;font-weight:600;letter-spacing:.04em;background:linear-gradient(135deg,#a78bfa,#fcd34d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-sub{font-size:11px;color:#5c566e;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);background:#18181f;border-bottom:0.5px solid rgba(255,255,255,.07)}
+.nav-btn{padding:9px 4px;border:none;background:transparent;cursor:pointer;font-size:11px;font-weight:500;color:#a09ab8;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .15s;text-align:center}
+.nav-btn:hover{color:#f1f0f5;background:rgba(255,255,255,.04)}
+.nav-btn.act-home{color:#f1f0f5;border-bottom-color:rgba(255,255,255,.3)}
+.nav-btn.act-a{color:#a78bfa;border-bottom-color:#8b5cf6}
+.nav-btn.act-b{color:#fcd34d;border-bottom-color:#f59e0b}
+.nav-btn.act-c{color:#f9a8d4;border-bottom-color:#ec4899}
+.view{display:none;padding:12px 14px}
+.view.on{display:block}
+.set-hdr{margin-bottom:10px}
+.set-title{font-size:20px;font-weight:600}
+.set-title.pa{color:#a78bfa}.set-title.pb{color:#fcd34d}.set-title.pc{color:#f9a8d4}
+.set-meta{font-size:11px;color:#5c566e;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;padding:8px 10px;background:#18181f;border-radius:8px;border:0.5px solid rgba(255,255,255,.07)}
+.leg-lbl{font-size:10px;color:#5c566e;text-transform:uppercase;letter-spacing:.15em;width:100%;margin-bottom:2px}
+.sb{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;border:0.5px solid;white-space:nowrap}
+.s-home{background:rgba(107,114,128,.12);color:#9ca3af;border-color:rgba(107,114,128,.3)}
+.s-chill{background:rgba(45,212,191,.1);color:#2dd4bf;border-color:rgba(45,212,191,.25)}
+.s-main{background:rgba(139,92,246,.12);color:#a78bfa;border-color:rgba(139,92,246,.3)}
+.s-anthem{background:rgba(245,158,11,.1);color:#fcd34d;border-color:rgba(245,158,11,.25)}
+.s-dance{background:rgba(236,72,153,.1);color:#f9a8d4;border-color:rgba(236,72,153,.25)}
+.walkup{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#18181f;border-radius:8px;border:0.5px solid rgba(255,255,255,.07);margin-bottom:4px}
+.wu-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#5c566e;font-weight:600;min-width:52px}
+.wu-song{font-size:12px;color:#a09ab8;flex:1}
+.blk-hdr{display:flex;align-items:center;gap:6px;padding:6px 0 3px}
+.blk-tag{font-size:10px;text-transform:uppercase;letter-spacing:.12em;padding:2px 7px;border-radius:4px;font-weight:600;border:0.5px solid}
+.bt-a{color:#a78bfa;border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.1)}
+.bt-b{color:#fcd34d;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1)}
+.bt-c{color:#f9a8d4;border-color:rgba(236,72,153,.4);background:rgba(236,72,153,.1)}
+.bt-filler{color:#5c566e;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.talk{text-align:center;font-size:10px;color:#5c566e;text-transform:uppercase;letter-spacing:.12em;padding:5px 8px;border:0.5px dashed rgba(255,255,255,.12);border-radius:6px;margin:3px 0}
+.srow{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;padding:8px 10px;background:#18181f;border-radius:8px;margin-bottom:2px;border:0.5px solid rgba(255,255,255,.07);cursor:pointer;transition:background .12s}
+.srow:hover{background:#1e1e28;border-color:rgba(255,255,255,.12)}
+.srow.filler-row{opacity:.55;border-style:dashed}
+.snum{font-size:11px;color:#5c566e;text-align:center;font-weight:500}
+.stitle{font-size:13px;font-weight:500;color:#f1f0f5}
+.sartist{font-size:11px;color:#a09ab8}
+.schips{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ck{font-size:10px;padding:2px 5px;border-radius:3px;font-weight:600;white-space:nowrap;border:0.5px solid}
+.ck-key{background:rgba(139,92,246,.15);color:#a78bfa;border-color:rgba(139,92,246,.3)}
+.ck-bpm{background:rgba(245,158,11,.1);color:#fcd34d;border-color:rgba(245,158,11,.25)}
+.ck-drop{background:rgba(239,68,68,.1);color:#fca5a5;border-color:rgba(239,68,68,.25)}
+.ck-ac{background:rgba(56,189,248,.08);color:#7dd3fc;border-color:rgba(56,189,248,.2)}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.hcard{background:#18181f;border:0.5px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 12px;cursor:pointer;transition:background .15s;position:relative}
+.hcard:hover{background:#1e1e28;border-color:rgba(255,255,255,.12)}
+.hc-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.2em;font-weight:600;margin-bottom:4px}
+.hc-lbl.pa{color:#a78bfa}.hc-lbl.pb{color:#fcd34d}.hc-lbl.pc{color:#f9a8d4}
+.hc-name{font-size:14px;font-weight:500;color:#f1f0f5;margin-bottom:2px}
+.hc-time{font-size:11px;color:#5c566e}
+.hc-arr{position:absolute;top:10px;right:10px;color:#5c566e;font-size:14px}
+.notice{padding:8px 10px;background:#18181f;border-radius:8px;border:0.5px solid rgba(255,255,255,.07);font-size:11px;color:#a09ab8;margin-bottom:8px}
+.filler-notice{font-size:11px;color:#5c566e;font-style:italic;padding:3px 6px;margin-bottom:3px}
+.overlay-wrap{display:none;background:rgba(0,0,0,.7);border-radius:0 0 8px 8px;padding:16px;min-height:300px;align-items:flex-start;justify-content:center}
+.overlay-wrap.on{display:flex}
+.panel{background:#18181f;border-radius:12px;border:0.5px solid rgba(255,255,255,.12);width:100%;max-width:440px}
+.ph{padding:14px 14px 10px;border-bottom:0.5px solid rgba(255,255,255,.07);position:relative}
+.ph-badge{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-bottom:4px}
+.ph-title{font-size:20px;font-weight:600;color:#f1f0f5}
+.ph-artist{font-size:12px;color:#a09ab8;margin-top:1px}
+.close-x{position:absolute;top:10px;right:10px;background:#111118;border:0.5px solid rgba(255,255,255,.12);color:#a09ab8;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;line-height:1}
+.close-x:hover{color:#f1f0f5}
+.pb-body{padding:12px 14px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.stat{background:#111118;border-radius:8px;padding:8px 10px}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#5c566e;font-weight:600;margin-bottom:3px}
+.stat-val{font-size:18px;font-weight:600;color:#f1f0f5}
+.sv-k{color:#a78bfa}.sv-b{color:#fcd34d}
+.lsect{border-radius:8px;padding:10px;margin-bottom:8px;border-left:2px solid}
+.ls-home{background:rgba(107,114,128,.08);border-color:#6b7280}
+.ls-chill{background:rgba(45,212,191,.06);border-color:#2dd4bf}
+.ls-main{background:rgba(139,92,246,.08);border-color:#8b5cf6}
+.ls-anthem{background:rgba(245,158,11,.07);border-color:#f59e0b}
+.ls-dance{background:rgba(236,72,153,.07);border-color:#ec4899}
+.ls-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.ls-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#5c566e;font-weight:600}
+.ls-desc{font-size:12px;color:#a09ab8;line-height:1.4;margin-bottom:8px}
+.mover-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.mover-label{font-size:12px;font-weight:500;color:#f1f0f5}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle-state{font-size:11px;font-weight:600;min-width:24px}
+.toggle-state.ton{color:#22c55e}.toggle-state.toff{color:#5c566e}
+.toggle{position:relative;width:36px;height:20px;cursor:pointer;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;border-radius:20px;background:#2a2a35;border:0.5px solid rgba(255,255,255,.15);transition:background .2s}
+.toggle input:checked+.toggle-track{background:#16a34a;border-color:#15803d}
+.toggle-thumb{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:white;transition:transform .2s}
+.toggle input:checked~.toggle-thumb{transform:translateX(16px)}
+.nsect{background:#111118;border-radius:8px;padding:10px;margin-bottom:8px}
+.ns-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#5c566e;font-weight:600;margin-bottom:6px}
+.nitem{display:flex;gap:5px;font-size:12px;color:#f1f0f5;padding:3px 0;border-bottom:0.5px solid rgba(255,255,255,.06)}
+.nitem:last-child{border-bottom:none}
+.ndot{color:#5c566e;flex-shrink:0}
+.mchip{font-size:11px;padding:3px 8px;background:#111118;border:0.5px solid rgba(255,255,255,.1);border-radius:20px;color:#a09ab8;display:inline-block;margin:2px}
+.mchip.lead{border-color:rgba(139,92,246,.5);color:#a78bfa;background:rgba(139,92,246,.1)}
+.mwrap{display:flex;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="hdr">
+  <div class="hdr-title">Simple Daze</div>
+  <div class="hdr-sub">Springfield DAV &middot; May 30, 2026 &middot; 7pm &ndash; 11pm</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn act-home" id="nb-home" onclick="showHome()">&#9783; Overview</button>
+  <button class="nav-btn" id="nb-a" onclick="showSet('a')">Set A</button>
+  <button class="nav-btn" id="nb-b" onclick="showSet('b')">Set B</button>
+  <button class="nav-btn" id="nb-c" onclick="showSet('c')">Set C</button>
+</div>
+
+<!-- HOME -->
+<div class="view on" id="v-home">
+  <div style="padding:4px 0 8px">
+    <div class="home-grid">
+      <div class="hcard" onclick="showSet('a')"><div class="hc-arr">&#8594;</div><div class="hc-lbl pa">Set A</div><div class="hc-name">Let's Get It Started</div><div class="hc-time">7:00 pm &middot; 3-5-5-2</div></div>
+      <div class="hcard" onclick="showSet('b')"><div class="hc-arr">&#8594;</div><div class="hc-lbl pb">Set B</div><div class="hc-name">Party Time</div><div class="hc-time">~8:30 pm &middot; 3-5-5-2</div></div>
+      <div class="hcard" onclick="showSet('c')"><div class="hc-arr">&#8594;</div><div class="hc-lbl pc">Set C</div><div class="hc-name">Why Not</div><div class="hc-time">~10:00 pm &middot; 3-5-5-2</div></div>
+    </div>
+    <div class="notice">Sound check: Hard to Handle &middot; 20-min breaks between sets &middot; Tap any song for details + mover toggle</div>
+    <div class="legend"><div class="leg-lbl">Lighting scenes</div><span class="sb s-home">Home</span><span class="sb s-chill">Chill</span><span class="sb s-main">Main</span><span class="sb s-anthem">Anthem</span><span class="sb s-dance">Dance</span></div>
+  </div>
+</div>
+
+<!-- SET A -->
+<div class="view" id="v-a">
+  <div class="set-hdr"><div class="set-title pa">Let's Get It Started</div><div class="set-meta">Set A &middot; 7:00 pm &middot; 3-5-5-2</div></div>
+  <div class="legend"><div class="leg-lbl">Lighting scenes</div><span class="sb s-home">Home</span><span class="sb s-chill">Chill</span><span class="sb s-main">Main</span><span class="sb s-anthem">Anthem</span><span class="sb s-dance">Dance</span></div>
+  <div class="walkup"><div class="wu-lbl">Walk-up</div><div class="wu-song">Light 'Em Up &mdash; Fall Out Boy</div><span class="sb s-anthem">Anthem</span></div>
+  <div class="blk-hdr"><span class="blk-tag bt-a">Block 1 &middot; Opener (3)</span></div>
+  <div class="srow" onclick="openD('flagpole')"><div class="snum">1</div><div><div class="stitle">Flagpole Sitta</div><div class="sartist">Harvey Danger</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">D</span><span class="ck ck-bpm">145</span></div></div>
+  <div class="srow" onclick="openD('red99')"><div class="snum">2</div><div><div class="stitle">99 Red Balloons</div><div class="sartist">Goldfinger</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">E</span><span class="ck ck-bpm">97</span></div></div>
+  <div class="srow" onclick="openD('banditos')"><div class="snum">3</div><div><div class="stitle">Banditos</div><div class="sartist">The Refreshments</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">E</span><span class="ck ck-bpm">147</span></div></div>
+  <div class="talk">Welcome / we are Simple Daze &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-a">Block 2 &middot; Main (5)</span></div>
+  <div class="srow" onclick="openD('myown')"><div class="snum">4</div><div><div class="stitle">My Own Worst Enemy</div><div class="sartist">Lit</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">E</span><span class="ck ck-bpm">103</span></div></div>
+  <div class="srow" onclick="openD('gel')"><div class="snum">5</div><div><div class="stitle">Gel</div><div class="sartist">Collective Soul</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">B</span><span class="ck ck-bpm">143</span></div></div>
+  <div class="srow" onclick="openD('basketcase')"><div class="snum">6</div><div><div class="stitle">Basket Case</div><div class="sartist">Green Day</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Eb</span><span class="ck ck-bpm">85</span></div></div>
+  <div class="srow" onclick="openD('s1985')"><div class="snum">7</div><div><div class="stitle">1985</div><div class="sartist">Bowling for Soup</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">E</span><span class="ck ck-bpm">120</span></div></div>
+  <div class="srow" onclick="openD('heyjealousy')"><div class="snum">8</div><div><div class="stitle">Hey Jealousy</div><div class="sartist">Gin Blossoms</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">A</span><span class="ck ck-bpm">153</span></div></div>
+  <div class="talk">Talk break &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-a">Block 3 &middot; Acoustic / Mid (5)</span></div>
+  <div class="srow" onclick="openD('slide')"><div class="snum">9</div><div><div class="stitle">Slide</div><div class="sartist">Goo Goo Dolls</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Fm</span><span class="ck ck-bpm">112</span><span class="ck ck-ac">Capo 1</span></div></div>
+  <div class="srow" onclick="openD('everythinguwant')"><div class="snum">10</div><div><div class="stitle">Everything You Want</div><div class="sartist">Vertical Horizon</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">G*</span><span class="ck ck-bpm">94</span><span class="ck ck-ac">Acoustic</span></div></div>
+  <div class="srow" onclick="openD('teenagedirtbag')"><div class="snum">11</div><div><div class="stitle">Teenage Dirtbag</div><div class="sartist">Wheatus</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">E</span><span class="ck ck-bpm">95</span><span class="ck ck-ac">Acoustic</span></div></div>
+  <div class="srow" onclick="openD('mrjones')"><div class="snum">12</div><div><div class="stitle">Mr. Jones</div><div class="sartist">Counting Crows</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Am</span><span class="ck ck-bpm">142</span><span class="ck ck-ac">Acoustic</span></div></div>
+  <div class="srow" onclick="openD('takeapicture')"><div class="snum">13</div><div><div class="stitle">Take a Picture</div><div class="sartist">Filter</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">D</span><span class="ck ck-bpm">99</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="talk">Talk break &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-a">Block 4 &middot; Closer (2)</span></div>
+  <div class="srow" onclick="openD('evenflow')"><div class="snum">14</div><div><div class="stitle">Even Flow</div><div class="sartist">Pearl Jam</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">D</span><span class="ck ck-bpm">108</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('everlong')"><div class="snum">15</div><div><div class="stitle">Everlong</div><div class="sartist">Foo Fighters</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">D</span><span class="ck ck-bpm">158</span><span class="ck ck-drop">Drop D</span></div></div>
+</div>
+
+<!-- SET B -->
+<div class="view" id="v-b">
+  <div class="set-hdr"><div class="set-title pb">Party Time</div><div class="set-meta">Set B &middot; ~8:30 pm &middot; 3-5-5-2</div></div>
+  <div class="legend"><div class="leg-lbl">Lighting scenes</div><span class="sb s-home">Home</span><span class="sb s-chill">Chill</span><span class="sb s-main">Main</span><span class="sb s-anthem">Anthem</span><span class="sb s-dance">Dance</span></div>
+  <div class="walkup"><div class="wu-lbl">Walk-up</div><div class="wu-song">The Greatest Show &mdash; Panic at the Disco</div><span class="sb s-anthem">Anthem</span></div>
+  <div class="blk-hdr"><span class="blk-tag bt-b">Block 1 &middot; Opener (3)</span></div>
+  <div class="srow" onclick="openD('sugardown')"><div class="snum">1</div><div><div class="stitle">Sugar, We're Goin Down</div><div class="sartist">Fall Out Boy</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">D</span><span class="ck ck-bpm">162</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('themiddle')"><div class="snum">2</div><div><div class="stitle">The Middle</div><div class="sartist">Jimmy Eat World</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">D</span><span class="ck ck-bpm">162</span></div></div>
+  <div class="srow" onclick="openD('allsmall')"><div class="snum">3</div><div><div class="stitle">All the Small Things</div><div class="sartist">Blink-182</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">C</span><span class="ck ck-bpm">149</span></div></div>
+  <div class="talk">Welcome back &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-b">Block 2 &middot; Main (5)</span></div>
+  <div class="srow" onclick="openD('oceanave')"><div class="snum">4</div><div><div class="stitle">Ocean Avenue</div><div class="sartist">Yellowcard</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">F#m</span><span class="ck ck-bpm">174</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('kowt')"><div class="snum">5</div><div><div class="stitle">King of Wishful Thinking</div><div class="sartist">New Found Glory</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">C</span><span class="ck ck-bpm">117</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('everybodytalks')"><div class="snum">6</div><div><div class="stitle">Everybody Talks</div><div class="sartist">Neon Trees</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Eb</span><span class="ck ck-bpm">155</span></div></div>
+  <div class="srow" onclick="openD('watermelon')"><div class="snum">7</div><div><div class="stitle">Watermelon Sugar</div><div class="sartist">Harry Styles</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">Dm</span><span class="ck ck-bpm">96</span></div></div>
+  <div class="srow" onclick="openD('lovesong')"><div class="snum">8</div><div><div class="stitle">Love Song</div><div class="sartist">311</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Am</span><span class="ck ck-bpm">134</span></div></div>
+  <div class="talk">Talk break &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-b">Block 3 &middot; Dance (5)</span></div>
+  <div class="srow" onclick="openD('adventure')"><div class="snum">9</div><div><div class="stitle">Adventure of a Lifetime</div><div class="sartist">Coldplay</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Am</span><span class="ck ck-bpm">112</span></div></div>
+  <div class="srow" onclick="openD('cakebytheocean')"><div class="snum">10</div><div><div class="stitle">Cake by the Ocean</div><div class="sartist">DNCE</div></div><div class="schips"><span class="sb s-dance">Dance</span><span class="ck ck-key">Em</span><span class="ck ck-bpm">119</span></div></div>
+  <div class="srow" onclick="openD('shutupanddance')"><div class="snum">11</div><div><div class="stitle">Shut Up and Dance</div><div class="sartist">Walk the Moon</div></div><div class="schips"><span class="sb s-dance">Dance</span><span class="ck ck-key">Dd</span><span class="ck ck-bpm">128</span></div></div>
+  <div class="srow" onclick="openD('mrbrightside')"><div class="snum">12</div><div><div class="stitle">Mr. Brightside</div><div class="sartist">The Killers</div></div><div class="schips"><span class="sb s-dance">Dance</span><span class="ck ck-key">Db</span><span class="ck ck-bpm">148</span></div></div>
+  <div class="srow" onclick="openD('lockedout')"><div class="snum">13</div><div><div class="stitle">Locked Out of Heaven</div><div class="sartist">Bruno Mars</div></div><div class="schips"><span class="sb s-dance">Dance</span><span class="ck ck-key">Dm</span><span class="ck ck-bpm">144</span></div></div>
+  <div class="talk">Talk break &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-b">Block 4 &middot; Closer (2)</span></div>
+  <div class="srow" onclick="openD('comedown')"><div class="snum">14</div><div><div class="stitle">Comedown</div><div class="sartist">Bush</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">Bm</span><span class="ck ck-bpm">140</span></div></div>
+  <div class="srow" onclick="openD('itsnotmytime')"><div class="snum">15</div><div><div class="stitle">It's Not My Time</div><div class="sartist">3 Doors Down</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Am</span><span class="ck ck-bpm">128</span></div></div>
+</div>
+
+<!-- SET C -->
+<div class="view" id="v-c">
+  <div class="set-hdr"><div class="set-title pc">Why Not</div><div class="set-meta">Set C &middot; ~10:00 pm &middot; 3-5-5-2</div></div>
+  <div class="legend"><div class="leg-lbl">Lighting scenes</div><span class="sb s-home">Home</span><span class="sb s-chill">Chill</span><span class="sb s-main">Main</span><span class="sb s-anthem">Anthem</span><span class="sb s-dance">Dance</span></div>
+  <div class="walkup"><div class="wu-lbl">Walk-up</div><div class="wu-song">The Adventure &mdash; Angels and Airwaves</div><span class="sb s-anthem">Anthem</span></div>
+  <div class="blk-hdr"><span class="blk-tag bt-c">Block 1 &middot; Opener (3)</span></div>
+  <div class="srow" onclick="openD('slither')"><div class="snum">1</div><div><div class="stitle">Slither</div><div class="sartist">Velvet Revolver</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Dm</span><span class="ck ck-bpm">141</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('showme')"><div class="snum">2</div><div><div class="stitle">Show Me How to Live</div><div class="sartist">Audioslave</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">Em</span><span class="ck ck-bpm">89</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="srow" onclick="openD('openupyoureyes')"><div class="snum">3</div><div><div class="stitle">Open Up Your Eyes</div><div class="sartist">Tonic</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">D</span><span class="ck ck-bpm">99</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="talk">Welcome back &mdash; last set &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-c">Block 2 &middot; Main (5)</span></div>
+  <div class="srow" onclick="openD('sexonfire')"><div class="snum">4</div><div><div class="stitle">Sex on Fire</div><div class="sartist">Kings of Leon</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">E</span><span class="ck ck-bpm">153</span></div></div>
+  <div class="srow" onclick="openD('hardtohandle')"><div class="snum">5</div><div><div class="stitle">Hard to Handle</div><div class="sartist">The Black Crowes</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">B</span><span class="ck ck-bpm">104</span></div></div>
+  <div class="srow" onclick="openD('cumbersome')"><div class="snum">6</div><div><div class="stitle">Cumbersome</div><div class="sartist">Seven Mary Three</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">F#</span><span class="ck ck-bpm">81</span></div></div>
+  <div class="srow" onclick="openD('desperatelywanting')"><div class="snum">7</div><div><div class="stitle">Desperately Wanting</div><div class="sartist">Better Than Ezra</div></div><div class="schips"><span class="sb s-main">Main</span><span class="ck ck-key">C</span><span class="ck ck-bpm">100</span></div></div>
+  <div class="srow" onclick="openD('kryptonite')"><div class="snum">8</div><div><div class="stitle">Kryptonite</div><div class="sartist">3 Doors Down</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Bm</span><span class="ck ck-bpm">99</span></div></div>
+  <div class="talk">As needed / socials &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-filler">Block 3.3 &middot; Filler &mdash; cut for time if needed (5)</span></div>
+  <div class="filler-notice">Play only if time allows &mdash; transition zone</div>
+  <div class="srow filler-row" onclick="openD('threeram')"><div class="snum">&mdash;</div><div><div class="stitle">3 AM</div><div class="sartist">Matchbox Twenty</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Ab</span><span class="ck ck-bpm">108</span><span class="ck ck-ac">Capo 1</span></div></div>
+  <div class="srow filler-row" onclick="openD('good')"><div class="snum">&mdash;</div><div><div class="stitle">Good</div><div class="sartist">Better Than Ezra</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">G</span><span class="ck ck-bpm">110</span></div></div>
+  <div class="srow filler-row" onclick="openD('likeaston')"><div class="snum">&mdash;</div><div><div class="stitle">Like a Stone</div><div class="sartist">Audioslave</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Gm</span><span class="ck ck-bpm">108</span><span class="ck ck-ac">Capo 3(J)</span></div></div>
+  <div class="srow filler-row" onclick="openD('norain')"><div class="snum">&mdash;</div><div><div class="stitle">No Rain</div><div class="sartist">Blind Melon</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">A</span><span class="ck ck-bpm">76</span><span class="ck ck-ac">Acoustic</span></div></div>
+  <div class="srow filler-row" onclick="openD('secondchance')"><div class="snum">&mdash;</div><div><div class="stitle">Second Chance</div><div class="sartist">Shinedown</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Cm</span><span class="ck ck-bpm">100</span></div></div>
+  <div class="talk">Thank you / merch &middot; Home</div>
+  <div class="blk-hdr"><span class="blk-tag bt-c">Block 4 &middot; Closer (2)</span></div>
+  <div class="srow" onclick="openD('shine')"><div class="snum">9</div><div><div class="stitle">Shine</div><div class="sartist">Collective Soul</div></div><div class="schips"><span class="sb s-chill">Chill</span><span class="ck ck-key">Db</span><span class="ck ck-bpm">150</span><span class="ck ck-drop">Drop Db</span></div></div>
+  <div class="srow" onclick="openD('risetoday')"><div class="snum">10</div><div><div class="stitle">Rise Today</div><div class="sartist">Alter Bridge</div></div><div class="schips"><span class="sb s-anthem">Anthem</span><span class="ck ck-key">Dm</span><span class="ck ck-bpm">80</span><span class="ck ck-drop">Drop D</span></div></div>
+  <div class="walkup" style="margin-top:8px;border-left-color:#ec4899"><div class="wu-lbl">Walk-off</div><div class="wu-song">Hey Look Ma, I Made It &mdash; Panic at the Disco</div><span class="sb s-anthem">Anthem</span></div>
+</div>
+
+<!-- DETAIL OVERLAY -->
+<div class="overlay-wrap" id="overlay">
+  <div class="panel">
+    <div class="ph">
+      <div class="ph-badge" id="d-badge"></div>
+      <div class="ph-title" id="d-title"></div>
+      <div class="ph-artist" id="d-artist"></div>
+      <button class="close-x" onclick="closeD()" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="pb-body">
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-lbl">Key</div><div class="stat-val sv-k" id="d-key"></div></div>
+        <div class="stat"><div class="stat-lbl">BPM</div><div class="stat-val sv-b" id="d-bpm"></div></div>
+        <div class="stat"><div class="stat-lbl">Year</div><div class="stat-val" id="d-year"></div></div>
+        <div class="stat"><div class="stat-lbl">Duration</div><div class="stat-val" id="d-time"></div></div>
+      </div>
+      <div class="lsect" id="d-lsect">
+        <div class="ls-hdr"><div class="ls-lbl">Lighting cue</div><span id="d-sbadge"></span></div>
+        <div class="ls-desc" id="d-ldesc"></div>
+        <div class="mover-row">
+          <span class="mover-label">Movers</span>
+          <div class="toggle-wrap">
+            <span class="toggle-state toff" id="d-mover-lbl">OFF</span>
+            <label class="toggle" aria-label="Toggle movers">
+              <input type="checkbox" id="d-mover-toggle" onchange="toggleMover()">
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="nsect"><div class="ns-lbl">Notes &amp; tuning</div><div id="d-notes"></div></div>
+      <div class="nsect"><div class="ns-lbl">Who plays what</div><div class="mwrap" id="d-members"></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+var SI = {
+  home:   {label:'Home',   cls:'s-home',   lscls:'ls-home',   desc:'Static ambient, brand colors. Talk breaks and between-set breaks. No movement.'},
+  chill:  {label:'Chill',  cls:'s-chill',  lscls:'ls-chill',  desc:'Soft, intimate, slow movement. Lower intensity. Acoustic and emotional moments.'},
+  main:   {label:'Main',   cls:'s-main',   lscls:'ls-main',   desc:'Workhorse scene, purple dominant, moderate movement. Default for bulk of the show.'},
+  anthem: {label:'Anthem', cls:'s-anthem', lscls:'ls-anthem', desc:'Full power. Sweeping beams, blinders available. Walk-ups, big moments, closers.'},
+  dance:  {label:'Dance',  cls:'s-dance',  lscls:'ls-dance',  desc:'Fast movement, high visual energy. Strobes available. Dance floor activation.'}
+};
+
+var D = {
+  flagpole:         {title:'Flagpole Sitta',          artist:'Harvey Danger',       set:'Set A',         key:'D',   bpm:145, year:1996, time:'3:37', scene:'main',   movers:false, notes:['Drum intro, no stop','Full electric, standard tuning'],                                                              members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  red99:            {title:'99 Red Balloons',          artist:'Goldfinger',          set:'Set A',         key:'E',   bpm:97,  year:1982, time:'3:49', scene:'main',   movers:false, notes:['Goldfinger punk cover of Nena original','Standard tuning'],                                                          members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  banditos:         {title:'Banditos',                 artist:'The Refreshments',    set:'Set A',         key:'E',   bpm:147, year:1996, time:'4:17', scene:'main',   movers:false, notes:['Standard tuning','Steady drive into block break'],                                                                  members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  myown:            {title:'My Own Worst Enemy',       artist:'Lit',                 set:'Set A',         key:'E',   bpm:103, year:1999, time:'2:49', scene:'main',   movers:false, notes:['Minimal stopping, fun energy','Quick and punchy, standard tuning'],                                                 members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  gel:              {title:'Gel',                      artist:'Collective Soul',     set:'Set A',         key:'B',   bpm:143, year:1995, time:'2:58', scene:'main',   movers:false, notes:['High BPM, tight groove required','Standard tuning'],                                                                members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  basketcase:       {title:'Basket Case',              artist:'Green Day',           set:'Set A',         key:'Eb',  bpm:85,  year:1994, time:'3:03', scene:'anthem', movers:true,  notes:['Tune down half step to Eb','Crowd singalong, blinders ready','Movers ON'],                                         members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  s1985:            {title:'1985',                     artist:'Bowling for Soup',    set:'Set A',         key:'E',   bpm:120, year:2004, time:'3:13', scene:'main',   movers:false, notes:['Standard tuning, key E','BPM 120','Crowd pleaser'],                                                                 members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm guitar','Jayson: bass','Rob: drums']},
+  heyjealousy:      {title:'Hey Jealousy',             artist:'Gin Blossoms',        set:'Set A',         key:'A',   bpm:153, year:1992, time:'3:57', scene:'main',   movers:false, notes:['Jayson on lead vocals','Key of A, BPM 153'],                                                                        members:['Jayson: lead vox + bass','Charles: harmony','Mark: lead guitar','Rob: drums']},
+  slide:            {title:'Slide',                    artist:'Goo Goo Dolls',       set:'Set A',         key:'Fm',  bpm:112, year:1998, time:'3:33', scene:'chill',  movers:false, notes:['Jared: Capo 1, acoustic','Acoustic section begins'],                                                                 members:['Charles: lead vox + acoustic','Jared: acoustic (capo 1)','Mark: electric','Jayson: bass','Rob: drums']},
+  everythinguwant:  {title:'Everything You Want',      artist:'Vertical Horizon',    set:'Set A',         key:'G*',  bpm:94,  year:1999, time:'4:19', scene:'chill',  movers:false, notes:['Original recorded key is F#, playing in G','Jared acoustic'],                                                       members:['Charles: lead vox','Jared: acoustic','Mark: lead guitar','Jayson: bass','Rob: drums']},
+  teenagedirtbag:   {title:'Teenage Dirtbag',          artist:'Wheatus',             set:'Set A',         key:'E',   bpm:95,  year:2000, time:'4:02', scene:'chill',  movers:false, notes:['Jared acoustic','Full band feel','Big crowd singalong'],                                                             members:['Charles: lead vox','Jared: acoustic','Mark: lead guitar','Jayson: bass','Rob: drums']},
+  mrjones:          {title:'Mr. Jones',                artist:'Counting Crows',      set:'Set A',         key:'Am',  bpm:142, year:1993, time:'4:32', scene:'chill',  movers:false, notes:['Jared acoustic','Charles vocal showcase'],                                                                          members:['Charles: lead vox + acoustic','Jared: acoustic','Mark: electric accents','Jayson: bass','Rob: drums']},
+  takeapicture:     {title:'Take a Picture',           artist:'Filter',              set:'Set A',         key:'D',   bpm:99,  year:1999, time:'6:04', scene:'chill',  movers:false, notes:['Mark: Drop D, Jared: acoustic','Jayson walks crowd, no blinder while off stage','6-min song, energy management critical'], members:['Charles: lead vox + acoustic','Mark: electric (Drop D)','Jared: acoustic','Jayson: bass (Drop D)','Rob: drums']},
+  evenflow:         {title:'Even Flow',                artist:'Pearl Jam',           set:'Set A',         key:'D',   bpm:108, year:1991, time:'6:00', scene:'anthem', movers:true,  notes:['Drop D, Mark, Jared, Jayson all drop','Stay in Drop D from Take a Picture','Movers ON, cinematic closer energy'],   members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']},
+  everlong:         {title:'Everlong',                 artist:'Foo Fighters',        set:'Set A',         key:'D',   bpm:158, year:1997, time:'4:11', scene:'anthem', movers:true,  notes:['Drop D, stays from Even Flow','Set A closer, let the song do the work','Movers ON'],                               members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']},
+  sugardown:        {title:"Sugar, We're Goin Down",   artist:'Fall Out Boy',        set:'Set B',         key:'D',   bpm:162, year:2005, time:'3:49', scene:'main',   movers:false, notes:['Mark and Jared: Drop D','Drum intro, no stop'],                                                                      members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass','Rob: drum intro']},
+  themiddle:        {title:'The Middle',               artist:'Jimmy Eat World',     set:'Set B',         key:'D',   bpm:162, year:2001, time:'2:46', scene:'main',   movers:false, notes:['Standard tuning','Fast and punchy, stay locked'],                                                                   members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  allsmall:         {title:'All the Small Things',     artist:'Blink-182',           set:'Set B',         key:'C',   bpm:149, year:1999, time:'2:47', scene:'main',   movers:false, notes:['Standard tuning','Crowd singalong, huge recognition'],                                                               members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  oceanave:         {title:'Ocean Avenue',             artist:'Yellowcard',          set:'Set B',         key:'F#m', bpm:174, year:2003, time:'3:18', scene:'main',   movers:false, notes:['Drop D, Mark, Jared, Jayson all drop','Fastest BPM in set, stay locked','Mark covers violin part'],                 members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']},
+  kowt:             {title:'King of Wishful Thinking', artist:'New Found Glory',     set:'Set B',         key:'C',   bpm:117, year:2007, time:'3:41', scene:'anthem', movers:true,  notes:['Mark: Drop D','NFG cover of Go West (Pretty in Pink)','Movers ON'],                                               members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm','Jayson: bass','Rob: drums']},
+  everybodytalks:   {title:'Everybody Talks',          artist:'Neon Trees',          set:'Set B',         key:'Eb',  bpm:155, year:2012, time:'3:02', scene:'anthem', movers:true,  notes:['Standard tuning in Eb','High energy crowd pleaser','Movers ON'],                                                    members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  watermelon:       {title:'Watermelon Sugar',         artist:'Harry Styles',        set:'Set B',         key:'Dm',  bpm:96,  year:2019, time:'2:54', scene:'main',   movers:false, notes:['Standard tuning in Dm','Groovy pocket, do not rush'],                                                               members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  lovesong:         {title:'Love Song',                artist:'311',                 set:'Set B',         key:'Am',  bpm:134, year:2004, time:'3:32', scene:'chill',  movers:false, notes:['Mark on vox (backing)','311 cover of The Cure','Jayson backing vox feature'],                                       members:['Charles: lead vox','Jayson: backing vox + bass','Mark: lead guitar + vox','Jared: rhythm','Rob: drums']},
+  adventure:        {title:'Adventure of a Lifetime', artist:'Coldplay',            set:'Set B',         key:'Am',  bpm:112, year:2015, time:'4:24', scene:'anthem', movers:true,  notes:['Capo TBD, confirm before show','Funky groove','Movers ON, launches dance block'],                                  members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  cakebytheocean:   {title:'Cake by the Ocean',        artist:'DNCE',               set:'Set B',         key:'Em',  bpm:119, year:2015, time:'3:39', scene:'dance',  movers:true,  notes:['Key Em, standard tuning','Dance energy','Movers ON'],                                                               members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  shutupanddance:   {title:'Shut Up and Dance',        artist:'Walk the Moon',       set:'Set B',         key:'Dd',  bpm:128, year:2014, time:'3:19', scene:'dance',  movers:true,  notes:['Key Dd as noted in spreadsheet','Crowd singalong, massive energy','Movers ON'],                                    members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  mrbrightside:     {title:'Mr. Brightside',           artist:'The Killers',         set:'Set B',         key:'Db',  bpm:148, year:2003, time:'3:44', scene:'dance',  movers:true,  notes:['Key Db, standard tuning','Do not rush the build','Mark arpeggio intro, Movers ON'],                                members:['Charles: lead vox','Mark: lead guitar (arpeggio intro)','Jared: rhythm','Jayson: bass','Rob: drums']},
+  lockedout:        {title:'Locked Out of Heaven',     artist:'Bruno Mars',          set:'Set B',         key:'Dm',  bpm:144, year:2012, time:'3:53', scene:'dance',  movers:true,  notes:['Police/reggae feel, key Dm','Block 3 closer, peak dance energy','Note: swap for Hey Jealousy when ready','Movers ON'], members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  comedown:         {title:'Comedown',                 artist:'Bush',                set:'Set B',         key:'Bm',  bpm:140, year:1994, time:'5:26', scene:'main',   movers:false, notes:['Key Bm, BPM 140, time 5:26','Cinematic build into closer'],                                                          members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  itsnotmytime:     {title:"It's Not My Time",         artist:'3 Doors Down',        set:'Set B',         key:'Am',  bpm:128, year:2008, time:'4:02', scene:'anthem', movers:true,  notes:['Key Am, BPM 128','Set B closer, Movers ON'],                                                                        members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  slither:          {title:'Slither',                  artist:'Velvet Revolver',     set:'Set C',         key:'Dm',  bpm:141, year:2004, time:'4:08', scene:'anthem', movers:true,  notes:['Drop D, Mark, Jared, Jayson all drop','Drum intro, no stop','Get loud fast, Movers ON'],                           members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drum intro']},
+  showme:           {title:'Show Me How to Live',      artist:'Audioslave',          set:'Set C',         key:'Em',  bpm:89,  year:2003, time:'4:38', scene:'main',   movers:false, notes:['Drop D, Mark, Jared, Jayson all drop','Stays in Drop D from Slither','Heavy groove, BPM 89'],                      members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']},
+  openupyoureyes:   {title:'Open Up Your Eyes',        artist:'Tonic',               set:'Set C',         key:'D',   bpm:99,  year:1996, time:'3:41', scene:'main',   movers:false, notes:['Drop D, Mark, Jared, Jayson all drop','Artist: Tonic','Builds into talk break'],                                   members:['Charles: lead vox','Mark: lead guitar (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']},
+  sexonfire:        {title:'Sex on Fire',              artist:'Kings of Leon',       set:'Set C',         key:'E',   bpm:153, year:2008, time:'3:23', scene:'main',   movers:false, notes:['Key E, standard tuning','BPM 153, block 2 re-entry energy'],                                                        members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  hardtohandle:     {title:'Hard to Handle',           artist:'The Black Crowes',    set:'Set C',         key:'B',   bpm:104, year:1990, time:'3:08', scene:'main',   movers:false, notes:['Key B, standard tuning, BPM 104','Also used as sound check','Mark solo feature'],                                  members:['Charles: lead vox','Mark: lead guitar + solo','Jared: rhythm','Jayson: bass','Rob: drums']},
+  cumbersome:       {title:'Cumbersome',               artist:'Seven Mary Three',    set:'Set C',         key:'F#',  bpm:81,  year:1994, time:'3:57', scene:'main',   movers:false, notes:['Key F#, standard tuning, BPM 81','Grunge groove, contrast after Hard to Handle'],                                  members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  desperatelywanting:{title:'Desperately Wanting',     artist:'Better Than Ezra',    set:'Set C',         key:'C',   bpm:100, year:1996, time:'4:37', scene:'main',   movers:false, notes:['Standard tuning, key C','Charles vocal showcase'],                                                                   members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  kryptonite:       {title:'Kryptonite',               artist:'3 Doors Down',        set:'Set C',         key:'Bm',  bpm:99,  year:2000, time:'3:54', scene:'anthem', movers:true,  notes:['Key Bm, standard tuning','Jayson on lead vocals','Movers ON'],                                                      members:['Jayson: lead vox + bass','Charles: harmony','Mark: lead guitar','Jared: rhythm','Rob: drums']},
+  threeram:         {title:'3 AM',                     artist:'Matchbox Twenty',     set:'Set C - Filler',key:'Ab',  bpm:108, year:1996, time:'3:41', scene:'chill',  movers:false, notes:['Filler, play only if time allows','Jared: Capo 1, acoustic','BPM 108'],                                             members:['Charles: lead vox','Mark: lead guitar','Jared: acoustic (capo 1)','Jayson: bass','Rob: drums']},
+  good:             {title:'Good',                     artist:'Better Than Ezra',    set:'Set C - Filler',key:'G',   bpm:110, year:1995, time:'3:05', scene:'chill',  movers:false, notes:['Filler, play only if time allows','Jayson backing vox'],                                                              members:['Charles: lead vox','Jayson: backing vox + bass','Mark: lead guitar','Jared: rhythm','Rob: drums']},
+  likeaston:        {title:'Like a Stone',             artist:'Audioslave',          set:'Set C - Filler',key:'Gm',  bpm:108, year:2002, time:'4:54', scene:'chill',  movers:false, notes:['Filler, play only if time allows','Jared: Capo 3, acoustic','BPM 108'],                                             members:['Charles: lead vox','Mark: lead guitar','Jared: acoustic (capo 3)','Jayson: bass','Rob: drums']},
+  norain:           {title:'No Rain',                  artist:'Blind Melon',         set:'Set C - Filler',key:'A',   bpm:76,  year:1992, time:'3:37', scene:'chill',  movers:false, notes:['Filler, play only if time allows','Jared acoustic, BPM 76, read the room'],                                          members:['Charles: lead vox','Mark: lead guitar','Jared: acoustic','Jayson: bass','Rob: drums']},
+  secondchance:     {title:'Second Chance',            artist:'Shinedown',           set:'Set C - Filler',key:'Cm',  bpm:100, year:2008, time:'3:42', scene:'chill',  movers:false, notes:['Filler, play only if time allows','Standard tuning, key Cm'],                                                        members:['Charles: lead vox','Mark: lead guitar','Jared: rhythm','Jayson: bass','Rob: drums']},
+  shine:            {title:'Shine',                    artist:'Collective Soul',     set:'Set C',         key:'Db',  bpm:150, year:1993, time:'5:06', scene:'chill',  movers:false, notes:['Drop Db, Mark, Jared, Jayson all drop','Key Db, BPM 150, time 5:06','Consider movers ON for final build'],          members:['Charles: lead vox','Mark: lead guitar (Drop Db)','Jared: rhythm (Drop Db)','Jayson: bass (Drop Db)','Rob: drums']},
+  risetoday:        {title:'Rise Today',               artist:'Alter Bridge',        set:'Set C',         key:'Dm',  bpm:80,  year:2007, time:'4:21', scene:'anthem', movers:true,  notes:['Drop D, Mark, Jared, Jayson all drop','Key Dm, BPM 80','Final song of the night, slow burn payoff','Mark lead guitar solo, Movers ON'], members:['Charles: lead vox','Mark: lead guitar + solo (Drop D)','Jared: rhythm (Drop D)','Jayson: bass (Drop D)','Rob: drums']}
+};
+
+var curId = null;
+var moverState = {};
+var setColor = {'Set A':'#a78bfa','Set B':'#fcd34d','Set C':'#f9a8d4','Set C - Filler':'#f9a8d4'};
+
+function showHome() {
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+  document.getElementById('v-home').classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.className='nav-btn';});
+  document.getElementById('nb-home').classList.add('act-home');
+  closeD();
+}
+
+function showSet(s) {
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+  document.getElementById('v-'+s).classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.className='nav-btn';});
+  document.getElementById('nb-'+s).classList.add('act-'+s);
+  closeD();
+}
+
+function openD(id) {
+  var s = D[id];
+  if (!s) return;
+  curId = id;
+  if (moverState[id] === undefined) moverState[id] = s.movers;
+  var sc = SI[s.scene];
+  document.getElementById('d-badge').textContent = s.set;
+  document.getElementById('d-badge').style.color = setColor[s.set] || '#a78bfa';
+  document.getElementById('d-title').textContent = s.title;
+  document.getElementById('d-artist').textContent = s.artist;
+  document.getElementById('d-key').textContent = s.key;
+  document.getElementById('d-bpm').textContent = s.bpm;
+  document.getElementById('d-year').textContent = s.year;
+  document.getElementById('d-time').textContent = s.time;
+  var ls = document.getElementById('d-lsect');
+  ls.className = 'lsect ' + sc.lscls;
+  document.getElementById('d-sbadge').innerHTML = '<span class="sb ' + sc.cls + '">' + sc.label + '</span>';
+  document.getElementById('d-ldesc').textContent = sc.desc;
+  var on = moverState[id];
+  var tog = document.getElementById('d-mover-toggle');
+  var lbl = document.getElementById('d-mover-lbl');
+  tog.checked = on;
+  lbl.textContent = on ? 'ON' : 'OFF';
+  lbl.className = 'toggle-state ' + (on ? 'ton' : 'toff');
+  document.getElementById('d-notes').innerHTML = s.notes.map(function(n){
+    return '<div class="nitem"><span class="ndot">&#8250;</span><span>' + n + '</span></div>';
+  }).join('');
+  document.getElementById('d-members').innerHTML = s.members.map(function(m){
+    return '<span class="mchip' + (m.toLowerCase().indexOf('lead vox') >= 0 ? ' lead' : '') + '">' + m + '</span>';
+  }).join('');
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('overlay').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function toggleMover() {
+  if (!curId) return;
+  var on = document.getElementById('d-mover-toggle').checked;
+  moverState[curId] = on;
+  var lbl = document.getElementById('d-mover-lbl');
+  lbl.textContent = on ? 'ON' : 'OFF';
+  lbl.className = 'toggle-state ' + (on ? 'ton' : 'toff');
+}
+
+function closeD() {
+  document.getElementById('overlay').classList.remove('on');
+  curId = null;
+}
+
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeD();
+});
+</script>
+</body>
+</html>
